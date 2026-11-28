@@ -22,27 +22,12 @@ st.set_page_config(
 )
 
 #replaced api call with this
-st.write("Secret keys found:", list(st.secrets.keys()))  # temporary debug line, remove later
-
 OPENAI_API_KEY = st.secrets["OPENAI_API_KEY"].strip()
 OPENAI_API_BASE = st.secrets["OPENAI_API_BASE"].strip()
 
 os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
 os.environ["OPENAI_BASE_URL"] = OPENAI_API_BASE
 
-'''
-# Load the JSON file and extract values
-file_name = 'config.json'
-with open(file_name, 'r') as file:
-    config = json.load(file)
-    OPENAI_API_KEY = config.get("OPENAI_API_KEY") # Loading the API Key
-    OPENAI_API_BASE = config.get("OPENAI_API_BASE") # Loading the API Base Url
-
-
-# Storing API credentials in environment variables
-os.environ['OPENAI_API_KEY'] = OPENAI_API_KEY
-os.environ["OPENAI_BASE_URL"] = OPENAI_API_BASE
-'''
 
 # ── LLMs ─────────────────────────────────────────────────────────────────────
 @st.cache_resource
