@@ -21,7 +21,17 @@ st.set_page_config(
     layout="centered",
 )
 
+#replaced api call with this
+try:
+    OPENAI_API_KEY = st.secrets["OPENAI_API_KEY"].strip()
+    OPENAI_API_BASE = st.secrets["OPENAI_API_BASE"].strip()
+except (KeyError, FileNotFoundError):
+    with open("config.json") as f:
+        config = json.load(f)
+    OPENAI_API_KEY = config["OPENAI_API_KEY"].strip()
+    OPENAI_API_BASE = config["OPENAI_API_BASE"].strip()
 
+'''
 # Load the JSON file and extract values
 file_name = 'config.json'
 with open(file_name, 'r') as file:
@@ -33,6 +43,7 @@ with open(file_name, 'r') as file:
 # Storing API credentials in environment variables
 os.environ['OPENAI_API_KEY'] = OPENAI_API_KEY
 os.environ["OPENAI_BASE_URL"] = OPENAI_API_BASE
+'''
 
 # ── LLMs ─────────────────────────────────────────────────────────────────────
 @st.cache_resource
