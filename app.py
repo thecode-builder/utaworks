@@ -22,14 +22,13 @@ st.set_page_config(
 )
 
 #replaced api call with this
-try:
-    OPENAI_API_KEY = st.secrets["OPENAI_API_KEY"].strip()
-    OPENAI_API_BASE = st.secrets["OPENAI_API_BASE"].strip()
-except (KeyError, FileNotFoundError):
-    with open("config.json") as f:
-        config = json.load(f)
-    OPENAI_API_KEY = config["OPENAI_API_KEY"].strip()
-    OPENAI_API_BASE = config["OPENAI_API_BASE"].strip()
+st.write("Secret keys found:", list(st.secrets.keys()))  # temporary debug line, remove later
+
+OPENAI_API_KEY = st.secrets["OPENAI_API_KEY"].strip()
+OPENAI_API_BASE = st.secrets["OPENAI_API_BASE"].strip()
+
+os.environ["OPENAI_API_KEY"] = OPENAI_API_KEY
+os.environ["OPENAI_BASE_URL"] = OPENAI_API_BASE
 
 '''
 # Load the JSON file and extract values
